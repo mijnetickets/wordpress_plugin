@@ -1,0 +1,45 @@
+/* Alles onder .mijnetickets-settings gescoped, zodat deze regels niet
+   botsen met de WordPress admin of met andere plugins. */
+
+.mijnetickets-settings .mijnetickets-logo {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 200px;
+	margin: 15px 0;
+}
+
+.mijnetickets-settings .postbox {
+	max-width: 800px;
+}
+
+.mijnetickets-settings .hndle {
+	padding: 8px 15px;
+	margin: 0;
+}
+
+.mijnetickets-settings .postbox__inner {
+	padding: 0 15px;
+}
+
+.mijnetickets-settings .form-table th {
+	width: 180px;
+}
+
+.mijnetickets-settings .howto {
+	margin: 5px 0 0;
+}
+
+.mijnetickets-settings #mijnetickets-shortcode {
+	display: block;
+	width: 100%;
+	max-width: 400px;
+	margin: 0 0 10px;
+	padding: 7px;
+	border: none;
+	border-radius: 3px;
+	background: rgba(0, 0, 0, .07);
+	font-family: Courier, monospace;
+	font-size: 13px;
+	resize: vertical;
+}
