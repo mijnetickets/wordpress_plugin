@@ -40,9 +40,14 @@ function mijnetickets_text( $value, $locale = null ) {
 		}
 	}
 
-	$first = reset( $value );
+	// Geen van de voorkeurstalen gevuld: neem de eerste taal die wél iets heeft.
+	foreach ( $value as $candidate ) {
+		if ( is_string( $candidate ) && '' !== $candidate ) {
+			return $candidate;
+		}
+	}
 
-	return is_string( $first ) ? $first : '';
+	return '';
 }
 
 /**

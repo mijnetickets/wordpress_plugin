@@ -54,7 +54,7 @@ function register_mijnetickets_settings() {
  */
 function mijnetickets_sanitize_slug( $value ) {
 	$value = trim( (string) $value );
-	$value = ltrim( (string) parse_url( $value, PHP_URL_PATH ) ? : $value, '/' );
+	$value = trim( (string) parse_url( $value, PHP_URL_PATH ) ? : $value, '/' );
 
 	return sanitize_title( $value );
 }
