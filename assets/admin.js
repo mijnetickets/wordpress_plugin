@@ -38,25 +38,37 @@
 		output.select();
 		output.setSelectionRange( 0, output.value.length );
 
-		// navigator.clipboard bestaat alleen in een secure context (https of
-		// localhost), dus op een http-installatie is execCommand nodig.
+		// Eerst de synchrone weg: hier in de click-handler is de user activation
+		// nog geldig, en dit werkt ook op een http-installatie waar
+		// navigator.clipboard niet bestaat. Een fallback ná een promise is
+		// zinloos, want dan is die activation al verlopen.
+		var copied = false;
+
+		try {
+			copied = document.execCommand( 'copy' );
+		} catch ( e ) {
+			copied = false;
+		}
+
+		if ( copied ) {
+			done( true );
+
+			return;
+		}
+
 		if ( window.navigator.clipboard && window.isSecureContext ) {
 			window.navigator.clipboard.writeText( output.value ).then(
 				function () {
 					done( true );
 				},
 				function () {
-					done( document.execCommand( 'copy' ) );
+					done( false );
 				}
 			);
 
 			return;
 		}
 
-		try {
-			done( document.execCommand( 'copy' ) );
-		} catch ( e ) {
-			done( false );
-		}
+		done( false );
 	} );
 } )();

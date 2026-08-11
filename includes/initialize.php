@@ -3,7 +3,7 @@
 defined( 'ABSPATH' ) || die();
 
 add_action( 'admin_menu', 'mijnetickets_menu' );
-add_action( 'admin_init', 'register_mijnetickets_settings' );
+add_action( 'admin_init', 'mijnetickets_register_settings' );
 
 function mijnetickets_menu() {
 	$hook = add_menu_page(
@@ -36,7 +36,7 @@ function mijnetickets_menu() {
 	} );
 }
 
-function register_mijnetickets_settings() {
+function mijnetickets_register_settings() {
 	register_setting(
 		'mijnetickets-settings',
 		'mijnetickets_organisation_slug',
@@ -54,7 +54,7 @@ function register_mijnetickets_settings() {
  */
 function mijnetickets_sanitize_slug( $value ) {
 	$value = trim( (string) $value );
-	$value = trim( (string) parse_url( $value, PHP_URL_PATH ) ? : $value, '/' );
+	$value = trim( (string) wp_parse_url( $value, PHP_URL_PATH ) ? : $value, '/' );
 
 	return sanitize_title( $value );
 }
